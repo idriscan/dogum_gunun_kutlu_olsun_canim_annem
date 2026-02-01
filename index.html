@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi ki Doğdun Annem!</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Fallback to robust sans-serifs */
+            background: linear-gradient(135deg, #FF4141 0%, #FF0080 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            /* Prevent scrollbars from pulse */
+        }
+
+        /* Heart Container */
+        .heart-wrapper {
+            position: relative;
+            width: 90vw;
+            max-width: 600px;
+            /* Limit size on desktop */
+            aspect-ratio: 1 / 1;
+            /* Keep it roughly square/heart proportions */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        /* The Heart Shape (SVG) */
+        .heart-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            fill: #FFF0F5;
+            /* LavenderBlush - very light pink */
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+            z-index: 1;
+        }
+
+        /* Content inside the heart */
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 70%;
+            /* Moved up slightly to give more room at bottom */
+            padding-top: 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            /* Reduced gap */
+            height: 80%;
+            /* Ensure it stays within visual bounds */
+        }
+
+        /* Typography */
+        h1 {
+            color: #D6006E;
+            font-size: 2rem;
+            /* Slightly smaller to save space */
+            font-weight: 800;
+            line-height: 1.1;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+            margin-bottom: 5px;
+        }
+
+        /* Button Styling */
+        button {
+            background-color: #FF0080;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            /* Reduced padding */
+            font-size: 1.3rem;
+            /* Slightly smaller */
+            font-weight: bold;
+            border-radius: 50px;
+            /* Pill shape */
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 0, 128, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+            flex-shrink: 0;
+            /* Prevent button from squishing */
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #D6006E;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Compliment Text */
+        #compliment {
+            min-height: 60px;
+            /* Reduced reserved space */
+            font-size: 1.3rem;
+            /* Adjusted for better fit */
+            font-weight: 600;
+            color: #333;
+            margin-top: 5px;
+            opacity: 0;
+            /* Hidden initially */
+            transition: opacity 0.5s ease;
+            line-height: 1.3;
+            max-width: 100%;
+        }
+
+        #compliment.visible {
+            opacity: 1;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            button {
+                font-size: 1.1rem;
+                padding: 10px 25px;
+            }
+
+            #compliment {
+                font-size: 1.1rem;
+                min-height: 50px;
+            }
+
+            .heart-wrapper {
+                width: 95vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="heart-wrapper">
+        <!-- SVG Heart Shape -->
+        <svg class="heart-bg" viewBox="0 0 32 29.6" preserveAspectRatio="xMidYMid meet">
+            <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+            c6.1-9.3,16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z" />
+        </svg>
+
+        <div class="content">
+            <h1>İyi ki Doğdun Annem!</h1>
+            <button id="giftBtn">Tıkla Bakalım</button>
+            <div id="compliment"></div>
+        </div>
+    </div>
+
+    <script>
+        const compliments = [
+            "Dünyanın en güzel annesisin.",
+            "Senin yemeklerinin tadı hiçbir yerde yok.",
+            "Varlığın bana her zaman güç veriyor.",
+            "Gülüşün evimizi aydınlatıyor.",
+            "Hakkını asla ödeyemem, iyi ki varsın.",
+            "Allah seni başımızdan eksik etmesin.",
+            "Pamuk gibi bir kalbin var.",
+            "Sensiz bir hayat düşünemiyorum.",
+            "Fedakarlığın dünyalara bedel.",
+            "Seninle her şey çok daha güzel.",
+            "Dünyanın en sabırlı ve güçlü kadınısın.",
+            "Sesini duymak bile günümü güzelleştiriyor.",
+            "Neşemiz ve huzurumuz hiç eksik olmasın.",
+            "Seni çok seviyorum Anneemmm.!"
+        ];
+
+        let availableCompliments = [...compliments];
+        const btn = document.getElementById('giftBtn');
+        const display = document.getElementById('compliment');
+
+        btn.addEventListener('click', () => {
+            // Reset if empty
+            if (availableCompliments.length === 0) {
+                availableCompliments = [...compliments];
+            }
+
+            // Pick random
+            const randomIndex = Math.floor(Math.random() * availableCompliments.length);
+            const selectedMessage = availableCompliments[randomIndex];
+
+            // Remove from available to ensure no repeats until all shown
+            availableCompliments.splice(randomIndex, 1);
+
+            // Animate out, change text, animate in
+            display.classList.remove('visible');
+
+            setTimeout(() => {
+                display.innerText = selectedMessage;
+                display.classList.add('visible');
+            }, 100); // Short delay for quick feel
+        });
+    </script>
+</body>
+
+</html>
